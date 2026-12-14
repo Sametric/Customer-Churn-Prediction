@@ -7,6 +7,8 @@ from sklearn.tree import DecisionTreeClassifier, plot_tree
 import matplotlib.pyplot as plt
 import seaborn as sns
 from joblib import dump
+import sklearn
+print(sklearn.__version__)
 
 df = pd.read_excel('Telco_customer_churn.xlsx', usecols=['Latitude', 'Longitude', 'Gender',
                                                          'Senior Citizen',
@@ -74,7 +76,8 @@ df = df.dropna(subset=['Total Charges'])
 # plt.show()
 
 # endregion
-X = df.drop('Churn Value',axis=1)
+X = df.drop('Churn Value', axis=1)
+# print(X.columns)
 y = df['Churn Value']
 X_train, X_test, y_train, y_test = train_test_split(X, y,
                                                     random_state=42,
