@@ -1,3 +1,4 @@
+import joblib
 import pandas as pd
 import numpy as np
 from sklearn.metrics import roc_auc_score, average_precision_score
@@ -5,6 +6,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier, plot_tree
 import matplotlib.pyplot as plt
 import seaborn as sns
+from joblib import dump
 
 df = pd.read_excel('Telco_customer_churn.xlsx', usecols=['Latitude', 'Longitude', 'Gender',
                                                          'Senior Citizen',
@@ -81,10 +83,11 @@ X_train, X_test, y_train, y_test = train_test_split(X, y,
 
 tree = DecisionTreeClassifier(max_depth=5, min_samples_leaf=40, class_weight='balanced', random_state=42)
 tree.fit(X_train, y_train)
-p = tree.predict_proba(X_test)[:, 1]
+# p = tree.predict_proba(X_test)[:, 1]
 # print(roc_auc_score(y_test, p), average_precision_score(y_test, p))
 #
 # plt.figure(figsize=(20, 10))
 # plot_tree(tree, feature_names=X_train.columns, class_names=['Stay', 'Churn'], filled=True, max_depth=3)
 # plt.show()
 # print(tree.score(X_test, y_test))
+joblib.dump(tree,'Customer_Churn_ML_model.joblib')
