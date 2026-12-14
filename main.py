@@ -1,5 +1,8 @@
 import pandas as pd
 import numpy as np
+from sklearn.metrics import roc_auc_score, average_precision_score
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, plot_tree
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -13,7 +16,7 @@ df = pd.read_excel('Telco_customer_churn.xlsx', usecols=['Latitude', 'Longitude'
                                                          'Streaming Movies', 'Paperless Billing',
                                                          'Payment Method', 'Monthly Charges', 'Total Charges',
                                                          'Churn Value',
-                                                          'Contract'])
+                                                         'Contract'])
 # print(df.columns)
 # print(df.loc[df["Total Charges"].apply(lambda v: isinstance(v, str)), "Total Charges"].unique())
 df["Total Charges"] = df["Total Charges"].replace(r'^\s*$', np.nan, regex=True)
@@ -48,6 +51,7 @@ df = pd.get_dummies(
     dtype=int
 )
 df = df.dropna(subset=['Total Charges'])
+# region Heatmap Correlation
 # print(df["Total Charges"].isna().sum)
 # print(prepared_df.info())
 # churn_corr = df.corr(numeric_only=True)["Churn Value"]
@@ -66,3 +70,21 @@ df = df.dropna(subset=['Total Charges'])
 # plt.title("Top 15 Features Correlated with Churn")
 # plt.tight_layout()
 # plt.show()
+
+# endregion
+X = df.drop('Churn Value',axis=1)
+y = df['Churn Value']
+X_train, X_test, y_train, y_test = train_test_split(X, y,
+                                                    random_state=42,
+                                                    test_size=0.25,
+                                                    shuffle=True)
+
+tree = DecisionTreeClassifier(max_depth=5, min_samples_leaf=40, class_weight='balanced', random_state=42)
+tree.fit(X_train, y_train)
+p = tree.predict_proba(X_test)[:, 1]
+# print(roc_auc_score(y_test, p), average_precision_score(y_test, p))
+#
+# plt.figure(figsize=(20, 10))
+# plot_tree(tree, feature_names=X_train.columns, class_names=['Stay', 'Churn'], filled=True, max_depth=3)
+# plt.show()
+# print(tree.score(X_test, y_test))
