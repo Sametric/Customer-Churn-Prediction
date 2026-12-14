@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-df = pd.read_excel('Telco_customer_churn.xlsx', usecols=['City', 'Latitude', 'Longitude', 'Gender',
+df = pd.read_excel('Telco_customer_churn.xlsx', usecols=['Latitude', 'Longitude', 'Gender',
                                                          'Senior Citizen',
                                                          'Partner', 'Dependents', 'Tenure Months', 'Phone Service',
                                                          'Internet Service',
@@ -13,7 +13,7 @@ df = pd.read_excel('Telco_customer_churn.xlsx', usecols=['City', 'Latitude', 'Lo
                                                          'Streaming Movies', 'Paperless Billing',
                                                          'Payment Method', 'Monthly Charges', 'Total Charges',
                                                          'Churn Value',
-                                                         'Churn Score', 'CLTV', 'Contract'])
+                                                          'Contract'])
 # print(df.columns)
 # print(df.loc[df["Total Charges"].apply(lambda v: isinstance(v, str)), "Total Charges"].unique())
 df["Total Charges"] = df["Total Charges"].replace(r'^\s*$', np.nan, regex=True)
@@ -47,12 +47,8 @@ df = pd.get_dummies(
     columns=categorical_columns,
     dtype=int
 )
-city_churn = df.groupby("City")["Churn Value"].mean()
-
-df["City_Churn_Rate"] = df["City"].map(city_churn)
 df = df.dropna(subset=['Total Charges'])
 # print(df["Total Charges"].isna().sum)
-prepared_df = df.drop('City', axis=1)
 # print(prepared_df.info())
 # churn_corr = df.corr(numeric_only=True)["Churn Value"]
 #
