@@ -71,7 +71,7 @@ if paperless_billing == 'Yes':
 elif paperless_billing == 'No':
     paperless_billing = 0
 original_dict['Paperless Billing'] = paperless_billing
-monthly_charges = st.number_input('Monthly Charges', min_value=0)
+monthly_charges = st.number_input('Monthly Charges', min_value=0.0)
 original_dict['Monthly Charges'] = monthly_charges
 total_charges = st.number_input('Total Charges', min_value=0)
 original_dict['Total Charges'] = total_charges
