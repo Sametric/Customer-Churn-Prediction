@@ -1,6 +1,6 @@
 # Customer Churn Prediction
 
-A data science project that predicts whether a telecom customer will stop using the service (churn), built on the **IBM Telco Customer Churn** dataset. It includes a training script that produces a saved model and an interactive dashboard for exploring churn.
+A data science project that predicts whether a telecom customer will stop using the service (churn), built on the **IBM Telco Customer Churn** dataset. It includes a training script that produces a saved model and an interactive **Streamlit** dashboard where you can enter a customer's details and see their churn risk.
 
 ## Overview
 
@@ -24,8 +24,19 @@ Customer churn is when customers stop doing business with a company. Spotting li
 4. **Split:** 75% train / 25% test (`random_state=42`).
 5. **Model:** Decision Tree Classifier with `max_depth=5`, `min_samples_leaf=40`, and `class_weight='balanced'` to handle the class imbalance between churners and non-churners.
 6. **Save** the trained model with `joblib`.
+7. **Serve:** the dashboard loads the saved model, converts the user's inputs into the same one-hot feature layout used in training, and returns the predicted class and churn probability.
 
 A shallow tree was chosen to keep the model interpretable and limit overfitting.
+
+## Dashboard
+
+<!-- Add a screenshot here, e.g. ![Dashboard](screenshots/dashboard.png) -->
+
+The Streamlit app lets you describe a customer and get an instant prediction:
+
+- **Three tabs:** Customer (demographics, location), Services (phone, internet and add-ons), and Billing (contract, payment method, tenure, charges).
+- **Result panel:** a sidebar shows the churn probability with a progress bar and a clear **Churn / No churn** label.
+- **Consistent inputs:** when a customer has no phone or internet service, the dependent options (multiple lines, online security, streaming, etc.) are locked to "No phone service" / "No internet service", matching how the training data is encoded.
 
 ## Repository Structure
 
@@ -34,7 +45,7 @@ A shallow tree was chosen to keep the model interpretable and limit overfitting.
 ├── Telco_customer_churn.xlsx        # Dataset
 ├── Training.py                      # Data prep + model training
 ├── Customer_Churn_ML_model.joblib   # Trained model
-└── customer_churn_dashboard.py      # Dashboard
+└── customer_churn_dashboard.py      # Streamlit dashboard
 ```
 
 ## Getting Started
@@ -42,14 +53,14 @@ A shallow tree was chosen to keep the model interpretable and limit overfitting.
 ### Prerequisites
 
 - Python 3.9+
-- pandas, numpy, scikit-learn, matplotlib, seaborn, joblib, openpyxl (needed to read `.xlsx`)
+- pandas, numpy, scikit-learn, matplotlib, seaborn, joblib, openpyxl (needed to read `.xlsx`), streamlit
 
 ### Installation
 
 ```bash
 git clone https://github.com/Sametric/Customer-Churn-Prediction.git
 cd Customer-Churn-Prediction
-pip install pandas numpy scikit-learn matplotlib seaborn joblib openpyxl
+pip install pandas numpy scikit-learn matplotlib seaborn joblib openpyxl streamlit
 ```
 
 ### Train the model
@@ -63,10 +74,10 @@ This regenerates `Customer_Churn_ML_model.joblib`.
 ### Run the dashboard
 
 ```bash
-python customer_churn_dashboard.py
+streamlit run customer_churn_dashboard.py
 ```
 
-> **Note:** If the dashboard uses Streamlit, install it (`pip install streamlit`) and run `streamlit run customer_churn_dashboard.py` instead. Update this section to match.
+Run it from the project folder so the app can find the saved model. It opens in your browser at `http://localhost:8501`.
 
 ## Results
 
@@ -89,6 +100,7 @@ Evaluated on the held-out 25% test set:
 - Compare against Logistic Regression, Random Forest, or Gradient Boosting
 - Hyperparameter tuning with cross-validation
 - Add precision/recall and confusion matrix reporting
+- Calibrate the predicted probabilities (a single shallow tree gives coarse, leaf-based probabilities)
 - Add a `requirements.txt`
 
 ## Author
