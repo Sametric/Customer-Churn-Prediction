@@ -73,7 +73,7 @@ elif paperless_billing == 'No':
 original_dict['Paperless Billing'] = paperless_billing
 monthly_charges = st.number_input('Monthly Charges', min_value=0.0)
 original_dict['Monthly Charges'] = monthly_charges
-total_charges = st.number_input('Total Charges', min_value=0)
+total_charges = st.number_input('Total Charges', min_value=0.0)
 original_dict['Total Charges'] = total_charges
 internet_service = st.selectbox('Internet Service', ['DSL', 'Fiber optic', 'No'])
 if internet_service == 'DSL':
@@ -82,6 +82,7 @@ elif internet_service == 'Fiber optic':
     original_dict['Internet Service_Fiber optic'] = 1
 elif internet_service == 'No':
     original_dict['Internet Service_No'] = 1
+no_internet = internet_service == 'No'
 contract = st.selectbox('Contract', ['Month-to-month', 'One year', 'Two year'])
 if contract == 'Month-to-month':
     original_dict['Contract_Month-to-month'] = 1
@@ -100,50 +101,57 @@ elif payment_method == 'Electronic check':
     original_dict['Payment Method_Electronic check'] = 1
 elif payment_method == 'Mailed check':
     original_dict['Payment Method_Mailed check'] = 1
-
-multiple_lines = st.selectbox('Multiple Lines', ['Yes', 'No', 'No phone service'])
+no_phone = phone_service == 0
+multiple_lines = st.selectbox('Multiple Lines', ['Yes', 'No', 'No phone service'], index=2 if no_phone else 1,
+                              disabled=no_phone)
 if multiple_lines == 'Yes':
     original_dict['Multiple Lines_Yes'] = 1
 elif multiple_lines == 'No':
     original_dict['Multiple Lines_No'] = 1
 elif multiple_lines == 'No phone service':
     original_dict['Multiple Lines_No phone service'] = 1
-online_security = st.selectbox('Online Security', options=internet)
+online_security = st.selectbox('Online Security', options=internet, index=2 if no_internet else 1,
+                               disabled=no_internet)
 if online_security == 'Yes':
     original_dict['Online Security_Yes'] = 1
 elif online_security == 'No':
     original_dict['Online Security_No'] = 1
 elif online_security == 'No internet service':
     original_dict['Online Security_No internet service'] = 1
-online_backup = st.selectbox('Online Backup', options=internet)
+online_backup = st.selectbox('Online Backup', options=internet, index=2 if no_internet else 1,
+                             disabled=no_internet)
 if online_backup == 'Yes':
     original_dict['Online Backup_Yes'] = 1
 elif online_backup == 'No':
     original_dict['Online Backup_No'] = 1
 elif online_backup == 'No internet service':
     original_dict['Online Backup_No internet service'] = 1
-device_protection = st.selectbox('Device Protection', options=internet)
+device_protection = st.selectbox('Device Protection', options=internet, index=2 if no_internet else 1,
+                                 disabled=no_internet)
 if device_protection == 'Yes':
     original_dict['Device Protection_Yes'] = 1
 elif device_protection == 'No':
     original_dict['Device Protection_No'] = 1
 elif device_protection == 'No internet service':
     original_dict['Device Protection_No internet service'] = 1
-tech_support = st.selectbox('Tech Support', options=internet)
+tech_support = st.selectbox('Tech Support', options=internet, index=2 if no_internet else 1,
+                            disabled=no_internet)
 if tech_support == 'Yes':
     original_dict['Tech Support_Yes'] = 1
 elif tech_support == 'No':
     original_dict['Tech Support_No'] = 1
 elif tech_support == 'No internet service':
     original_dict['Tech Support_No internet service'] = 1
-streaming_TV = st.selectbox('Streaming TV', options=internet)
+streaming_TV = st.selectbox('Streaming TV', options=internet, index=2 if no_internet else 1,
+                            disabled=no_internet)
 if streaming_TV == 'Yes':
     original_dict['Streaming TV_Yes'] = 1
 elif streaming_TV == 'No':
     original_dict['Streaming TV_No'] = 1
 elif streaming_TV == 'No internet service':
     original_dict['Streaming TV_No internet service'] = 1
-streaming_movies = st.selectbox('Streaming Movies', options=internet)
+streaming_movies = st.selectbox('Streaming Movies', options=internet, index=2 if no_internet else 1,
+                                disabled=no_internet)
 if streaming_movies == 'Yes':
     original_dict['Streaming Movies_Yes'] = 1
 elif streaming_movies == 'No':
