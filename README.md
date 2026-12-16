@@ -1,0 +1,92 @@
+# Customer Churn Prediction
+
+A data science project that predicts whether a telecom customer will stop using the service (churn), built on the **IBM Telco Customer Churn** dataset. It includes a training script that produces a saved model and an interactive dashboard for exploring churn.
+
+## Overview
+
+Customer churn is when customers stop doing business with a company. Spotting likely churners early lets a business target retention efforts where they matter most. This project trains a classifier on customer demographics, account details, and subscribed services to flag customers at risk of leaving.
+
+## Dataset
+
+- **Source:** IBM Telco Customer Churn
+- **File:** `Telco_customer_churn.xlsx`
+- **Target:** `Churn Value` (1 = churned, 0 = stayed)
+- **Features used:** location (latitude/longitude), gender, senior citizen, partner, dependents, tenure (months), phone and internet services, multiple lines, online security, online backup, device protection, tech support, streaming TV/movies, contract type, paperless billing, payment method, monthly charges, total charges
+
+## Methodology
+
+1. **Load data** from the Excel file and select the relevant columns.
+2. **Clean:** blank `Total Charges` values are converted to NaN and those rows are dropped.
+3. **Encode:**
+   - Gender mapped to 0/1
+   - Yes/No columns mapped to 1/0
+   - Multi-category columns (internet service, contract, payment method, add-on services) one-hot encoded
+4. **Split:** 75% train / 25% test (`random_state=42`).
+5. **Model:** Decision Tree Classifier with `max_depth=5`, `min_samples_leaf=40`, and `class_weight='balanced'` to handle the class imbalance between churners and non-churners.
+6. **Save** the trained model with `joblib`.
+
+A shallow tree was chosen to keep the model interpretable and limit overfitting.
+
+## Repository Structure
+
+```
+.
+├── Telco_customer_churn.xlsx        # Dataset
+├── Training.py                      # Data prep + model training
+├── Customer_Churn_ML_model.joblib   # Trained model
+└── customer_churn_dashboard.py      # Dashboard
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.9+
+- pandas, numpy, scikit-learn, matplotlib, seaborn, joblib, openpyxl (needed to read `.xlsx`)
+
+### Installation
+
+```bash
+git clone https://github.com/Sametric/Customer-Churn-Prediction.git
+cd Customer-Churn-Prediction
+pip install pandas numpy scikit-learn matplotlib seaborn joblib openpyxl
+```
+
+### Train the model
+
+```bash
+python Training.py
+```
+
+This regenerates `Customer_Churn_ML_model.joblib`.
+
+### Run the dashboard
+
+```bash
+python customer_churn_dashboard.py
+```
+
+> **Note:** If the dashboard uses Streamlit, install it (`pip install streamlit`) and run `streamlit run customer_churn_dashboard.py` instead. Update this section to match.
+
+## Results
+
+_Add your evaluation metrics here, for example:_
+
+| Metric | Score |
+| ------ | ----- |
+| ROC AUC | 0.8562950213552623 |
+| Average Precision | 0.6686923404662322 |
+| Accuracy | 0.7360637087599545 |
+
+`Training.py` already contains commented-out code for ROC AUC, average precision, and a tree plot. Uncomment it, run it, and paste the numbers above.
+
+## Possible Improvements
+
+- Compare against Logistic Regression, Random Forest, or Gradient Boosting
+- Hyperparameter tuning with cross-validation
+- Add precision/recall and confusion matrix reporting
+- Add a `requirements.txt`
+
+## Author
+
+**Sam** · [GitHub: Sametric](https://github.com/Sametric)
