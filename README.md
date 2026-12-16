@@ -70,15 +70,19 @@ python customer_churn_dashboard.py
 
 ## Results
 
-_Add your evaluation metrics here, for example:_
+Evaluated on the held-out 25% test set:
 
-| Metric | Score |
-| ------ | ----- |
-| ROC AUC | 0.8562950213552623 |
-| Average Precision | 0.6686923404662322 |
-| Accuracy | 0.7360637087599545 |
+| Metric | Score | Baseline (random / majority) |
+| ------ | ----- | ---------------------------- |
+| ROC AUC | 0.856 | 0.50 |
+| Average Precision | 0.669 | ~0.27 (churn rate) |
+| Accuracy | 0.736 | ~0.73 (always predict "no churn") |
 
-`Training.py` already contains commented-out code for ROC AUC, average precision, and a tree plot. Uncomment it, run it, and paste the numbers above.
+**Reading the results:**
+
+- **ROC AUC (0.856)** is a good score. The model ranks churners above non-churners most of the time.
+- **Average Precision (0.669)** is about 2.5x the random baseline, which is strong for this dataset.
+- **Accuracy (0.736)** is close to the majority-class baseline. This is expected because the model uses `class_weight='balanced'`, which trades some accuracy for catching more churners. Accuracy alone is a poor measure for imbalanced churn data, so ROC AUC and Average Precision are the main metrics here.
 
 ## Possible Improvements
 
@@ -89,4 +93,4 @@ _Add your evaluation metrics here, for example:_
 
 ## Author
 
-**Sam** · [GitHub: Sametric](https://github.com/Sametric)
+**Amir** · [GitHub: Sametric](https://github.com/Sametric)
