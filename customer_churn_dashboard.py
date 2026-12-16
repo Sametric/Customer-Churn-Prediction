@@ -2,7 +2,7 @@ import streamlit as st
 import joblib
 import pandas as pd
 
-st.set_page_config(page_title='Customer Churn Prediction', page_icon='📉', layout='wide')
+st.set_page_config(page_title='Customer Churn Prediction', layout='wide')
 
 model = joblib.load('Customer_Churn_ML_model.joblib')
 original_x = ['Latitude', 'Longitude', 'Gender', 'Senior Citizen', 'Partner',
@@ -29,10 +29,8 @@ for i in original_x:
     original_dict[i] = 0
 
 yes_and_no = ['Yes', 'No']
-internet = ['Yes', 'No', 'No internet service']
-st.header('📉 Customer Churn Prediction')
-st.caption('Fill in the customer details across the three tabs, then press Submit in the sidebar '
-           'to see how likely this customer is to leave.')
+internet = ['Yes', 'No']
+st.header('Customer Churn Prediction')
 
 tab_customer, tab_services, tab_billing = st.tabs(['👤 Customer', '📡 Services', '💳 Billing'])
 
@@ -82,14 +80,15 @@ with tab_services:
             phone_service = 0
         original_dict['Phone Service'] = phone_service
     with col2:
-        no_phone = phone_service == 0
-        multiple_lines = st.selectbox('Multiple Lines', ['Yes', 'No', 'No phone service'],
-                                      index=2 if no_phone else 1, disabled=no_phone)
-        if multiple_lines == 'Yes':
-            original_dict['Multiple Lines_Yes'] = 1
-        elif multiple_lines == 'No':
-            original_dict['Multiple Lines_No'] = 1
-        elif multiple_lines == 'No phone service':
+        # Only shown when the customer has phone service
+        if phone_service == 1:
+            multiple_lines = st.selectbox('Multiple Lines', ['Yes', 'No'])
+            if multiple_lines == 'Yes':
+                original_dict['Multiple Lines_Yes'] = 1
+            elif multiple_lines == 'No':
+                original_dict['Multiple Lines_No'] = 1
+        else:
+            multiple_lines = 'No phone service'
             original_dict['Multiple Lines_No phone service'] = 1
 
     st.subheader('Internet')
@@ -101,61 +100,47 @@ with tab_services:
     elif internet_service == 'No':
         original_dict['Internet Service_No'] = 1
     no_internet = internet_service == 'No'
-    if no_internet:
-        st.info('No internet service: the add-ons below are set automatically.')
 
-    col1, col2, col3 = st.columns(3)
-    with col1:
-        online_security = st.selectbox('Online Security', options=internet, index=2 if no_internet else 1,
-                                       disabled=no_internet)
-        if online_security == 'Yes':
-            original_dict['Online Security_Yes'] = 1
-        elif online_security == 'No':
-            original_dict['Online Security_No'] = 1
-        elif online_security == 'No internet service':
-            original_dict['Online Security_No internet service'] = 1
-        online_backup = st.selectbox('Online Backup', options=internet, index=2 if no_internet else 1,
-                                     disabled=no_internet)
-        if online_backup == 'Yes':
-            original_dict['Online Backup_Yes'] = 1
-        elif online_backup == 'No':
-            original_dict['Online Backup_No'] = 1
-        elif online_backup == 'No internet service':
-            original_dict['Online Backup_No internet service'] = 1
-    with col2:
-        device_protection = st.selectbox('Device Protection', options=internet, index=2 if no_internet else 1,
-                                         disabled=no_internet)
-        if device_protection == 'Yes':
-            original_dict['Device Protection_Yes'] = 1
-        elif device_protection == 'No':
-            original_dict['Device Protection_No'] = 1
-        elif device_protection == 'No internet service':
-            original_dict['Device Protection_No internet service'] = 1
-        tech_support = st.selectbox('Tech Support', options=internet, index=2 if no_internet else 1,
-                                    disabled=no_internet)
-        if tech_support == 'Yes':
-            original_dict['Tech Support_Yes'] = 1
-        elif tech_support == 'No':
-            original_dict['Tech Support_No'] = 1
-        elif tech_support == 'No internet service':
-            original_dict['Tech Support_No internet service'] = 1
-    with col3:
-        streaming_TV = st.selectbox('Streaming TV', options=internet, index=2 if no_internet else 1,
-                                    disabled=no_internet)
-        if streaming_TV == 'Yes':
-            original_dict['Streaming TV_Yes'] = 1
-        elif streaming_TV == 'No':
-            original_dict['Streaming TV_No'] = 1
-        elif streaming_TV == 'No internet service':
-            original_dict['Streaming TV_No internet service'] = 1
-        streaming_movies = st.selectbox('Streaming Movies', options=internet, index=2 if no_internet else 1,
-                                        disabled=no_internet)
-        if streaming_movies == 'Yes':
-            original_dict['Streaming Movies_Yes'] = 1
-        elif streaming_movies == 'No':
-            original_dict['Streaming Movies_No'] = 1
-        elif streaming_movies == 'No internet service':
-            original_dict['Streaming Movies_No internet service'] = 1
+    # Add-ons are only shown when the customer has internet service
+    if not no_internet:
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            online_security = st.selectbox('Online Security', options=internet)
+            if online_security == 'Yes':
+                original_dict['Online Security_Yes'] = 1
+            elif online_security == 'No':
+                original_dict['Online Security_No'] = 1
+            online_backup = st.selectbox('Online Backup', options=internet)
+            if online_backup == 'Yes':
+                original_dict['Online Backup_Yes'] = 1
+            elif online_backup == 'No':
+                original_dict['Online Backup_No'] = 1
+        with col2:
+            device_protection = st.selectbox('Device Protection', options=internet)
+            if device_protection == 'Yes':
+                original_dict['Device Protection_Yes'] = 1
+            elif device_protection == 'No':
+                original_dict['Device Protection_No'] = 1
+            tech_support = st.selectbox('Tech Support', options=internet)
+            if tech_support == 'Yes':
+                original_dict['Tech Support_Yes'] = 1
+            elif tech_support == 'No':
+                original_dict['Tech Support_No'] = 1
+        with col3:
+            streaming_TV = st.selectbox('Streaming TV', options=internet)
+            if streaming_TV == 'Yes':
+                original_dict['Streaming TV_Yes'] = 1
+            elif streaming_TV == 'No':
+                original_dict['Streaming TV_No'] = 1
+            streaming_movies = st.selectbox('Streaming Movies', options=internet)
+            if streaming_movies == 'Yes':
+                original_dict['Streaming Movies_Yes'] = 1
+            elif streaming_movies == 'No':
+                original_dict['Streaming Movies_No'] = 1
+    else:
+        for name in ['Online Security', 'Online Backup', 'Device Protection',
+                     'Tech Support', 'Streaming TV', 'Streaming Movies']:
+            original_dict[f'{name}_No internet service'] = 1
 
 # ----------------------------------------------------------------- Billing
 with tab_billing:
@@ -209,11 +194,8 @@ with st.sidebar:
         st.metric('Churn probability', f'{probability:.0%}')
         st.progress(float(probability))
         if answer == 1:
-            st.error('Churns')
+            st.error('Customer Churns')
         else:
-            st.success('Stays')
+            st.success('Customer Stays')
     else:
         st.write('Press Submit to see the result.')
-    st.divider()
-    st.caption('Decision tree trained on the IBM Telco Customer Churn dataset. '
-               'ROC AUC 0.856 on the test set.')
