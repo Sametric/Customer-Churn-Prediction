@@ -80,7 +80,6 @@ with tab_services:
             phone_service = 0
         original_dict['Phone Service'] = phone_service
     with col2:
-        # Only shown when the customer has phone service
         if phone_service == 1:
             multiple_lines = st.selectbox('Multiple Lines', ['Yes', 'No'])
             if multiple_lines == 'Yes':
@@ -101,7 +100,6 @@ with tab_services:
         original_dict['Internet Service_No'] = 1
     no_internet = internet_service == 'No'
 
-    # Add-ons are only shown when the customer has internet service
     if not no_internet:
         col1, col2, col3 = st.columns(3)
         with col1:
