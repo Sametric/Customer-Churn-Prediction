@@ -209,9 +209,9 @@ with st.sidebar:
         st.metric('Churn probability', f'{probability:.0%}')
         st.progress(float(probability))
         if answer == 1:
-            st.error('Churn')
+            st.error('Churns')
         else:
-            st.success('No churn')
+            st.success('Stays')
     else:
         st.write('Press Submit to see the result.')
     st.divider()
